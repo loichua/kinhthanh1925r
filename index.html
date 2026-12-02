@@ -1583,7 +1583,7 @@ try { const v = localStorage.getItem('kt.sbx'); document.documentElement.style.s
   addEventListener('pageshow', () => { drop(); [100, 500, 1200].forEach(t => setTimeout(drop, t)); });     // quay lại trang từ bộ nhớ đệm của Safari
 })();
 
-const APP_VERSION = '2026.11.28a';   // hiện ở cuối Cài đặt để biết máy đang chạy bản nào · 26l = “Mẫu C · Giáo án” cho Bài học cá nhân (xem + xuất Word) · 26m = thêm ô tiêu đề cả bài · 26n = tiêu đề hiện đúng như người dùng gõ (không gắn nhãn “Đề tài”) · 26o = bỏ chữ mờ gợi ý trong ô Tiêu đề · 26p = câu gốc chữ thường to hơn 1 cỡ (không đậm/nghiêng), ô Tiêu đề kiểu gạch chân · 26q = khung soạn ghi chú trên máy tính rộng, cân đối, bỏ dòng chữ thừa; Word: vạch dưới tiêu đề mảnh, máy tính lưu bằng một hộp “Lưu thành” như Word · 26r = gọn giao diện bài học trên điện thoại (đầu trang, bảng định dạng, trang xem) · 27a = điện thoại đặt được tên tệp trước khi lưu Word (bàn phím tự mở, hộp nằm trên bàn phím, nút ✕ xóa nhanh tên) · 27b = ô Phông chữ / Cỡ / Giãn dòng hiện đúng giá trị đang dùng; chọn phông, cỡ khi chỉ đặt con trỏ áp được cho chữ gõ tiếp · 27c = dọn mã thừa / biến chết / CSS không dùng, không đổi tính năng · 27d = font mặc định Merriweather cho toàn trang; cỡ chữ mặc định tự nhận theo thiết bị (điện thoại 18, máy tính bảng / máy tính 20) · 27e = lời chia sẻ liên kết chỉ còn “Kinh Thánh Tin Lành 1925r”
+const APP_VERSION = '2026.11.28d';   // hiện ở cuối Cài đặt để biết máy đang chạy bản nào · 26l = “Mẫu C · Giáo án” cho Bài học cá nhân (xem + xuất Word) · 26m = thêm ô tiêu đề cả bài · 26n = tiêu đề hiện đúng như người dùng gõ (không gắn nhãn “Đề tài”) · 26o = bỏ chữ mờ gợi ý trong ô Tiêu đề · 26p = câu gốc chữ thường to hơn 1 cỡ (không đậm/nghiêng), ô Tiêu đề kiểu gạch chân · 26q = khung soạn ghi chú trên máy tính rộng, cân đối, bỏ dòng chữ thừa; Word: vạch dưới tiêu đề mảnh, máy tính lưu bằng một hộp “Lưu thành” như Word · 26r = gọn giao diện bài học trên điện thoại (đầu trang, bảng định dạng, trang xem) · 27a = điện thoại đặt được tên tệp trước khi lưu Word (bàn phím tự mở, hộp nằm trên bàn phím, nút ✕ xóa nhanh tên) · 27b = ô Phông chữ / Cỡ / Giãn dòng hiện đúng giá trị đang dùng; chọn phông, cỡ khi chỉ đặt con trỏ áp được cho chữ gõ tiếp · 27c = dọn mã thừa / biến chết / CSS không dùng, không đổi tính năng · 27d = font mặc định Merriweather cho toàn trang; cỡ chữ mặc định tự nhận theo thiết bị (điện thoại 18, máy tính bảng / máy tính 20) · 27e = lời chia sẻ liên kết chỉ còn “Kinh Thánh Tin Lành 1925r” · 28b = sửa đếm chương cho kế hoạch 1 năm / 2 năm / 6 tháng (planDef đặt per:0 để plEnd chia đều theo số ngày) · 28c = hết hạn kế hoạch mà chưa đọc đủ thì báo “đã hết thời gian” + số chương đã đọc, không báo “hoàn thành” sai · 28d = lời chúc đọc trọn bộ Kinh Thánh nêu rõ lần thứ mấy
 const DB_NAME = 'kinhthanh-pwa';
 
 const DEFAULT_FILE = 'kinhthanh-data.json';
@@ -2795,10 +2795,10 @@ function openLessons(){
       if (!pl) planBox = `<div style="margin:4px auto 0;max-width:340px;font:700 19px/1.55 var(--serif);letter-spacing:.01em;color:var(--accent);text-align:center;text-wrap:balance">Bắt đầu kế hoạch đọc để lưu dấu hành trình theo CHÚA!</div><hr style="width:56px;height:1px;border:0;margin:16px auto 2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.7"><button class="btn primary hjplanbtn" style="max-width:260px;margin-top:16px;padding:12px 16px;font-size:16px" data-plan="1">Chọn kế hoạch</button>`;
       else {
         const t = plToday(), dn = ids.length;                       // X = số chương đã đọc hôm nay (đúng kế hoạch, có thể vượt Y)
-        planBox = (t.over ? `<div class="hjbig"><span>Đã hoàn thành kế hoạch ${esc(pl.name)} 🎉</span></div>`
+        planBox = (t.expired ? `<div class="hjbig"><span>Kế hoạch ${esc(pl.name)} đã hết thời gian</span></div>` : t.over ? `<div class="hjbig"><span>Đã hoàn thành kế hoạch ${esc(pl.name)} 🎉</span></div>`
           : t.none ? `<div class="hjbig"><span>Kế hoạch ${esc(pl.name)} sắp bắt đầu</span></div>`
           : `<div class="hjbig"><span><b>${t.d}</b> / ${pl.days} ngày</span></div>`)
-          + `<small>${t.over || t.none ? '' : (!t.items.length ? `Hôm nay bạn đã đọc ${dn} chương` : `Hôm nay bạn đã đọc ${dn}/${t.items.length} chương` + (dn >= t.items.length ? ' ✔' : '')) + (t.items.length && dn > t.items.length ? '<br>🌟 Rất tốt! Hôm nay bạn đọc vượt kế hoạch rồi đó. Cứ giữ tinh thần trung tín mỗi ngày nhé!' : '') + (t.ahead ? `<br>🌟 Bạn đang đọc trước kế hoạch ${t.ahead} chương` : '')}</small>`
+          + `<small>${t.over || t.none ? (t.expired ? `Bạn đã đọc liền mạch ${t.done}/${t.T} chương` : '') : (!t.items.length ? `Hôm nay bạn đã đọc ${dn} chương` : `Hôm nay bạn đã đọc ${dn}/${t.items.length} chương` + (dn >= t.items.length ? ' ✔' : '')) + (t.items.length && dn > t.items.length ? '<br>🌟 Rất tốt! Hôm nay bạn đọc vượt kế hoạch rồi đó. Cứ giữ tinh thần trung tín mỗi ngày nhé!' : '') + (t.ahead ? `<br>🌟 Bạn đang đọc trước kế hoạch ${t.ahead} chương` : '')}</small>`
           + `<button class="btn primary hjplanbtn" data-plan="1">Mở kế hoạch</button>`;
       } }
     const quote = 'Hôm nay bạn đã đọc Lời CHÚA chưa?';
@@ -2816,7 +2816,7 @@ function openLessons(){
         <div class="hjbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct)}"><i style="width:${Math.max(pct > 0 ? 1.5 : 0, Math.min(100, pct))}%"></i></div>
         <small>${total ? `${times ? 'Lượt đọc thứ ' + (times + 1) + ': ' : ''}Đã đọc ${done} / ${total.toLocaleString('vi-VN')} chương trong Kinh Thánh` : 'Chưa có dữ liệu Kinh Thánh để tính tiến độ.'}</small>
         <div class="hjtimes">Đã hoàn thành toàn bộ Kinh Thánh: <b>${times}</b> lần</div>
-        ${doneAll ? '<div class="hjdone"><b>🎉 Chúc mừng bạn!</b>Bạn đã đọc trọn bộ Kinh Thánh. Tạ ơn Chúa đã đồng hành cùng bạn suốt hành trình này.</div>' : ''}</section>` : ''}
+        ${doneAll ? '<div class="hjdone"><b>🎉 Chúc mừng bạn!</b>Bạn đã hoàn thành ' + (times === 1 ? 'lần đầu tiên' : 'lần thứ ' + times) + ' đọc trọn bộ Kinh Thánh. Tạ ơn Chúa đã đồng hành cùng bạn suốt hành trình này.</div>' : ''}</section>` : ''}
       <section class="hjs">${(PLAN && planDef(PLAN)) ? '<h4>Kế hoạch đọc</h4>' : ''}${planBox}<div class="plcomm" id="hjComm"></div></section>
     </div>`;
     const cb = list.querySelector('#hjComm');
@@ -6787,7 +6787,7 @@ const PLANS = [
 const isDate = v => /^\d{4}-\d{2}-\d{2}$/.test(v || '');
 const planOK = q => !!q && isDate(q.start) && (PLANS.some(x => x.id === q.id) || (q.id === 'custom' && Number.isInteger(q.days) && q.days >= 1 && q.days <= 5000));
 const planNorm = q => q.id === 'custom' ? (Number.isInteger(q.per) && q.per >= 1 ? { id:'custom', start:q.start, days:q.days, per:q.per } : { id:'custom', start:q.start, days:q.days }) : { id:q.id, start:q.start };
-const planDef = q => q.id === 'custom' ? { id:'custom', name:'Tự thiết kế', days:q.days, per:(Number.isInteger(q.per) && q.per >= 1 ? q.per : 0) } : PLANS.find(x => x.id === q.id);   // thông tin kế hoạch đang dùng
+const planDef = q => q.id === 'custom' ? { id:'custom', name:'Tự thiết kế', days:q.days, per:(Number.isInteger(q.per) && q.per >= 1 ? q.per : 0) } : (x => x && { ...x, per:0 })(PLANS.find(x => x.id === q.id));   // thông tin kế hoạch đang dùng
 let PCUST = null; try { PCUST = JSON.parse(localStorage.getItem('kt.planCustom') || 'null'); } catch(e){}   // lựa chọn tự nhập gần nhất (kiểu + số)
 let PLAN = null; try { PLAN = JSON.parse(localStorage.getItem('kt.plan') || 'null'); } catch(e){}
 if (PLAN && PLAN.id === 'd90' && isDate(PLAN.start)) PLAN = { id:'custom', start:PLAN.start, days:90 };   // kế hoạch 90 ngày cũ → chuyển thành kế hoạch tự thiết kế 90 ngày
@@ -6807,7 +6807,13 @@ function plToday(){                                                  // các ch�
   const pl = planDef(PLAN), d = plDay(PLAN.start);
   if (d < 1) return { d, pl, T:0, items:[], none:true };
   const ctx = plCtx(), seq = ctx.seq, T = ctx.T;
-  if (d > pl.days) return { d, pl, T, items:[], over:true };
+  if (d > pl.days){                                                // hết hạn: chỉ "hoàn thành" khi thật sự đã đọc đủ; chưa đủ thì báo "hết thời gian" + số chương đã đọc liền mạch
+    if (!T) return { d, pl, T, items:[], over:true };
+    const rd = new Set(); Object.keys(RD).forEach(k => (RD[k] || []).forEach(id => { const i = ctx.idx.get(id); if (i != null) rd.add(i); }));
+    let n = 0; while (n < T && rd.has(n)) n++;
+    if (n >= T || plCredit(ctx, pl).front >= T) return { d, pl, T, items:[], over:true };
+    return { d, pl, T, items:[seq[n]], over:true, expired:true, done:n };
+  }
   const a = plEnd(d - 1, pl, T), b = plEnd(d, pl, T);
   const cr = T ? plCredit(ctx, pl) : { all:new Set(), front:0 };
   if (T && cr.front >= T) return { d, pl, T, items:[], over:true, early:true };      // đọc dư, cộng dồn đủ cả Kinh Thánh → về đích sớm hơn lịch
@@ -6935,10 +6941,10 @@ function openPlan(opts){
     } else {
       const t = plToday();
       body = `<div class="plnow"><div class="pld">Kế hoạch ${t.pl.name}</div>
-          <div class="pln">${t.over ? '🎉' : t.none ? '—' : t.d}<i>${t.over || t.none ? '' : ' / ' + t.pl.days}</i></div>
-          <div class="hjbar"><i style="width:${t.over ? 100 : Math.max(0, Math.min(100, (t.d - 1) / t.pl.days * 100))}%"></i></div>${t.ahead ? `<small style="display:block;margin-top:8px;text-align:center">🌟 Bạn đang đọc trước kế hoạch ${t.ahead} chương</small>` : ''}</div>
-        ${t.over || t.none ? `<div class="plread"><h5>${t.over ? 'Chúc mừng' : 'Sắp bắt đầu'}</h5><p>${t.over ? (t.early ? 'Bạn đã hoàn thành kế hoạch đọc sớm hơn lịch. Tạ ơn Chúa!' : 'Bạn đã hoàn thành kế hoạch đọc. Tạ ơn Chúa!') : 'Kế hoạch sẽ bắt đầu vào ngày đã chọn.'}</p></div>` : ''}
-        <div class="plbtns">${t.items.length ? '<button class="btn primary" data-act="go">Mở bài đọc hôm nay</button>' : ''}</div>
+          <div class="pln">${t.expired ? '⏳' : t.over ? '🎉' : t.none ? '—' : t.d}<i>${t.over || t.none ? '' : ' / ' + t.pl.days}</i></div>
+          <div class="hjbar"><i style="width:${t.expired ? Math.round(t.done / t.T * 100) : t.over ? 100 : Math.max(0, Math.min(100, (t.d - 1) / t.pl.days * 100))}%"></i></div>${t.ahead ? `<small style="display:block;margin-top:8px;text-align:center">🌟 Bạn đang đọc trước kế hoạch ${t.ahead} chương</small>` : ''}</div>
+        ${t.over || t.none ? `<div class="plread"><h5>${t.expired ? 'Đã hết thời gian' : t.over ? 'Chúc mừng' : 'Sắp bắt đầu'}</h5><p>${t.expired ? `Kế hoạch ${t.pl.name} đã kết thúc theo lịch. Bạn đã đọc liền mạch ${t.done}/${t.T} chương. Bạn có thể đọc tiếp từ chỗ đã dừng hoặc đổi sang kế hoạch mới.` : t.over ? (t.early ? 'Bạn đã hoàn thành kế hoạch đọc sớm hơn lịch. Tạ ơn Chúa!' : 'Bạn đã hoàn thành kế hoạch đọc. Tạ ơn Chúa!') : 'Kế hoạch sẽ bắt đầu vào ngày đã chọn.'}</p></div>` : ''}
+        <div class="plbtns">${t.items.length ? '<button class="btn primary" data-act="go">' + (t.expired ? 'Đọc tiếp từ chỗ đã dừng' : 'Mở bài đọc hôm nay') + '</button>' : ''}</div>
         <div class="plbtns"><button class="btn" data-act="change">Đổi kế hoạch</button><button class="btn" data-act="stop">Dừng kế hoạch</button></div>`;
     }
     o.innerHTML = `<div class="sheet"><h3>📖 Kế hoạch đọc</h3>${body}<div class="plcomm" id="plComm"></div>
